@@ -28,7 +28,11 @@
   выход). Крестик окна лишь сворачивает его в трей; «Выход» закрывает помощник.
 - Повторный запуск exe возвращает уже открытое окно и не создаёт второй хук.
 
-## Установка
+## Запуск без установки
+
+Устанавливать программу не нужно: у неё нет установщика, служб, драйверов или
+записей в реестре. Это портативный exe: достаточно распаковать архив в папку и
+запустить файл. Права администратора для обычной папки не требуются.
 
 1. Открой [последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
    и скачай `WASD_Camera_for_EU4-2.0.0.zip` (рядом лежит `.sha256`).
@@ -131,6 +135,7 @@ In the window, the two flags at the bottom left switch Russian/English instantly
 Tray: left-click opens the window, right-click gives pause/open/exit. F8 pauses
 and resumes mapping in EU4; other applications are untouched.
 
+No installation is needed: there is no installer, service, driver or registry entry.
 Download `WASD_Camera_for_EU4-2.0.0.zip` from
 [Releases](https://github.com/Pictim/eu4-wasd-camera/releases/latest), extract it
 with Windows Explorer into an ordinary folder and run `EU4_WASD_Camera.exe`.
