@@ -17,8 +17,8 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("EU4 WASD Camera")]
 [assembly: System.Reflection.AssemblyDescription("Optional WASD to arrow-key camera helper for Europa Universalis IV")]
 [assembly: System.Reflection.AssemblyProduct("EU4 WASD Camera")]
-[assembly: System.Reflection.AssemblyVersion("2.1.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("2.1.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.1.0")]
 
 namespace Eu4WasdCamera
 {
@@ -36,7 +36,7 @@ namespace Eu4WasdCamera
         private const int VK_RIGHT = 0x27;
         private const int VK_DOWN = 0x28;
         private const string WindowTitle = "EU4 WASD Camera";
-        private const string Version = "2.1.0";
+        private const string Version = "2.1.1";
         private const string BoostyUrl = "https://boosty.to/gridka";
         private static readonly Color Navy = Color.FromArgb(14, 27, 44);
         private static readonly Color Gold = Color.FromArgb(232, 215, 165);
@@ -120,6 +120,9 @@ namespace Eu4WasdCamera
 
         [DllImport("user32.dll")]
         private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindowVisible(IntPtr hWnd);
 
         [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -344,6 +347,10 @@ namespace Eu4WasdCamera
             IntPtr hwnd = FindWindow(null, WindowTitle);
             if (hwnd == IntPtr.Zero) return false;
             ShowWindow(hwnd, 9);
+            // A Low-integrity caller cannot show a window owned by the
+            // elevated instance (UIPI). Report failure instead of silently
+            // pretending that the hidden window was restored.
+            if (!IsWindowVisible(hwnd)) return false;
             SetForegroundWindow(hwnd);
             return true;
         }
@@ -495,8 +502,6 @@ namespace Eu4WasdCamera
         [STAThread]
         public static int Main()
         {
-            // A second launch only brings the already running application forward.
-            if (BringExistingWindowToFront()) return 0;
             int integrityRid = GetCurrentIntegrityRid();
             if (integrityRid >= 0 && integrityRid < 0x2000)
             {
@@ -508,6 +513,9 @@ namespace Eu4WasdCamera
                     WindowTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 3;
             }
+            // Restore an existing window only after the integrity check:
+            // a Low helper cannot show the hidden window of an elevated one.
+            if (BringExistingWindowToFront()) return 0;
             bool created;
             using (Mutex mutex = new Mutex(true, "Local\\EU4WASDCameraHook", out created))
             {
@@ -571,7 +579,7 @@ namespace Eu4WasdCamera
 
         private sealed class MainWindow : Form
         {
-            private const string DocRu = @"EU4 WASD CAMERA 2.1.0 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
+            private const string DocRu = @"EU4 WASD CAMERA 2.1.1 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
 
 НАЗНАЧЕНИЕ
 Небольшой внешний помощник камеры для Europa Universalis IV (Windows). W/A/S/D двигают камеру, пока активно окно EU4. Это не мод: файлы, настройки и сохранения игры не изменяются.
@@ -599,7 +607,7 @@ Low-процесс не может отправлять ввод в Medium-EU4 (
 ЛИЦЕНЗИЯ · ОТКРЫТЫЙ ИСХОДНЫЙ КОД
 MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Разрешено использовать, копировать, изменять и распространять программу при сохранении copyright и текста лицензии. Полный текст — LICENSE.txt. Защита, активация, DRM и закрытые компоненты отсутствуют. Полный исходник — WASD_Camera.cs. Логотип Boosty — товарный знак Boosty и не покрыт MIT.";
 
-            private const string DocEn = @"EU4 WASD CAMERA 2.1.0 · USER GUIDE
+            private const string DocEn = @"EU4 WASD CAMERA 2.1.1 · USER GUIDE
 
 PURPOSE
 A tiny external camera helper for Europa Universalis IV (Windows). W/A/S/D move the camera while the EU4 window is active. It is not a mod and does not change game files, settings or saves.

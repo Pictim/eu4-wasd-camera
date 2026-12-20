@@ -1,4 +1,4 @@
-# EU4 WASD Camera 2.1.0
+# EU4 WASD Camera 2.1.1
 
 Компактный внешний помощник камеры для **Europa Universalis IV** на Windows.
 **MIT License · открытый исходный код · без защиты, DRM и телеметрии.**
@@ -46,6 +46,8 @@
 - **Крестик окна** скрывает его в трей; помощник продолжает работать. Полностью
   закрывает программу кнопка **«Выход»** или пункт трея «Выход».
 - Повторный запуск exe возвращает уже работающее окно и не создаёт второй хук.
+  Это работает и для **скрытого elevated-окна**: Low-запуск сначала проходит UAC,
+  затем High-экземпляр проверяет `IsWindowVisible` и показывает существующее окно.
 
 ### Запуск EU4
 
@@ -178,6 +180,9 @@ Other applications and paused mapping are untouched.
 - **Right-click the tray icon** gives status, Pause/Resume (F8), Open window, Exit.
 - The window **Pause (F8)** button also works outside EU4. The window **Close**
   button only hides it to the tray; use **Exit** to stop the helper completely.
+- Launching the exe again restores the existing window, including a hidden
+  elevated one: the Low launcher asks for UAC first, then the High instance checks
+  `IsWindowVisible` and shows the existing window. No second hook is created.
 - Launching the exe again restores the existing window; it does not add a hook.
 
 ### Starting EU4

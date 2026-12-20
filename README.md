@@ -10,7 +10,7 @@
 
 [Скачать последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
 
-![Окно EU4 WASD Camera 2.1.0 на русском](docs/screenshot-ru.png)
+![Окно EU4 WASD Camera 2.1.0+ на русском](docs/screenshot-ru.png)
 
 ## Что умеет
 
@@ -40,7 +40,7 @@
 запустить файл. Права администратора для обычной папки не требуются.
 
 1. Открой [последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
-   и скачай `WASD_Camera_for_EU4-2.1.0.zip` (рядом лежит `.sha256`).
+   и скачай `WASD_Camera_for_EU4-2.1.1.zip` (рядом лежит `.sha256`).
 2. Распакуй ZIP **обычным Проводником Windows** в обычную папку, например
    `Desktop\EU4 WASD Camera` или `Documents\EU4 WASD Camera`.
 3. Запусти `EU4_WASD_Camera.exe`. Откроется окно приложения, затем EU4.
@@ -84,7 +84,7 @@ tools/LICENSE.txt                   MIT для исходников/сборки
 tools/BOOSTY_NOTICE.txt             Boosty — товарный знак, логотип не под MIT
 docs/wasd-camera-README.md          полная двуязычная инструкция (в ZIP = README.md)
 docs/wasd-camera.md                 техническая документация (в ZIP = TECHNICAL_ru.md)
-docs/screenshot-ru.png, -en.png     скриншоты окна 2.1.0 с кнопкой Boosty
+docs/screenshot-ru.png, -en.png     скриншоты окна с кнопкой Boosty
 LICENSE.txt                         MIT для репозитория, иконки и документации
 ```
 
@@ -106,19 +106,19 @@ tools\build_wasd_camera.cmd
 python tools\build_wasd_icon.py
 ```
 
-Упаковка пользовательского релиза (создаёт `dist\WASD_Camera_for_EU4-2.1.0\`,
+Упаковка пользовательского релиза (создаёт `dist\WASD_Camera_for_EU4-2.1.1\`,
 `.zip`, `SHA256SUMS.txt` и `.zip.sha256`):
 
 ```powershell
 python tools\package_wasd_release.py
 ```
 
-Версия 2.1.0: exe **55 808 байт** — 48 640 байт кода/иконки 2.0.0 плюс PNG-ресурс
-Boosty 3 403 байта и обработчик клика. Иконка приложения 7 721 байт использует
-PNG-кадры 16/24/32/48 px; мастер 1024×1024 остался превью для разработчиков.
-Официальный значок Boosty (`boosty.png`, 64×64 RGBA) встроен ресурсом и
-показывается 32×32 внизу справа. ZIP 2.1.0 — **71 537 байт** — включает exe,
-исходник, сборку, документацию, лицензию и `BOOSTY_NOTICE.txt`.
+Версия **2.1.1**: exe **56 320 байт** — функциональность 2.1.0 (встроенный PNG
+Boosty 3 403 байта, окно и два языка) плюс исправление возврата скрытого
+Elevated-окна. Иконка приложения 7 721 байт использует PNG-кадры
+16/24/32/48 px; мастер 1024×1024 остался превью разработчиков. ZIP 2.1.1 —
+**72 778 байт** — включает exe, исходник, сборку, документацию, лицензию и
+`BOOSTY_NOTICE.txt`.
 
 ## Документация и лицензия
 
@@ -150,7 +150,7 @@ The orange Boosty icon at the bottom right is clickable and opens
 https://boosty.to/gridka in the default browser; support is voluntary.
 
 No installation is needed: there is no installer, service, driver or registry entry.
-Download `WASD_Camera_for_EU4-2.1.0.zip` from
+Download `WASD_Camera_for_EU4-2.1.1.zip` from
 [Releases](https://github.com/Pictim/eu4-wasd-camera/releases/latest), extract it
 with Windows Explorer into an ordinary folder and run `EU4_WASD_Camera.exe`.
 If launched from a Low-integrity-labelled folder, Windows shows a UAC prompt and
