@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 DIST = ROOT / "dist"
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 NAME = f"WASD_Camera_for_EU4-{VERSION}"
 PAYLOAD = {
     "EU4_WASD_Camera.exe": TOOLS / "EU4_WASD_Camera.exe",

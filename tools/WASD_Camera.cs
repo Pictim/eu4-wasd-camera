@@ -17,8 +17,8 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("EU4 WASD Camera")]
 [assembly: System.Reflection.AssemblyDescription("Optional WASD to arrow-key camera helper for Europa Universalis IV")]
 [assembly: System.Reflection.AssemblyProduct("EU4 WASD Camera")]
-[assembly: System.Reflection.AssemblyVersion("2.1.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.1.0")]
+[assembly: System.Reflection.AssemblyVersion("2.1.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.2.0")]
 
 namespace Eu4WasdCamera
 {
@@ -36,7 +36,7 @@ namespace Eu4WasdCamera
         private const int VK_RIGHT = 0x27;
         private const int VK_DOWN = 0x28;
         private const string WindowTitle = "EU4 WASD Camera";
-        private const string Version = "2.1.1";
+        private const string Version = "2.1.2";
         private const string BoostyUrl = "https://boosty.to/gridka";
         private static readonly Color Navy = Color.FromArgb(14, 27, 44);
         private static readonly Color Gold = Color.FromArgb(232, 215, 165);
@@ -579,7 +579,7 @@ namespace Eu4WasdCamera
 
         private sealed class MainWindow : Form
         {
-            private const string DocRu = @"EU4 WASD CAMERA 2.1.1 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
+            private const string DocRu = @"EU4 WASD CAMERA 2.1.2 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
 
 НАЗНАЧЕНИЕ
 Небольшой внешний помощник камеры для Europa Universalis IV (Windows). W/A/S/D двигают камеру, пока активно окно EU4. Это не мод: файлы, настройки и сохранения игры не изменяются.
@@ -592,7 +592,7 @@ Shift+W/A/S/D тоже маппятся. Сочетания с Ctrl, Alt или 
 
 ЗАПУСК И ТРЕЙ
 Запуск EU4_WASD_Camera.exe открывает это окно и сразу запускает EU4 (уже работающая игра не дублируется).
-Значок в трее: левый клик — открыть окно, правый — меню. Пункт «Пауза (F8)» выключает маппинг, «Выход» полностью закрывает помощник. Крестик окна лишь сворачивает его в трей.
+Значок в трее: левый клик — вернуть окно, правый — меню. Пункт «Пауза (F8)» выключает маппинг. Крестик окна и «Выход» полностью закрывают помощник: стрелки освобождаются, значок трея и хук снимаются, процесс завершается. EU4 и другие процессы не затрагиваются.
 
 КАК РАБОТАЕТ
 Глобальный низкоуровневый хук WH_KEYBOARD_LL получает события клавиатуры. Только когда foreground-процесс называется eu4 и не удерживаются Ctrl/Alt/Win, исходные W/A/S/D подавляются, а вместо них отправляются стрелки (keybd_event). При отпускании стрелка всегда освобождается. В других программах и на паузе клавиатура не изменяется.
@@ -607,7 +607,7 @@ Low-процесс не может отправлять ввод в Medium-EU4 (
 ЛИЦЕНЗИЯ · ОТКРЫТЫЙ ИСХОДНЫЙ КОД
 MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Разрешено использовать, копировать, изменять и распространять программу при сохранении copyright и текста лицензии. Полный текст — LICENSE.txt. Защита, активация, DRM и закрытые компоненты отсутствуют. Полный исходник — WASD_Camera.cs. Логотип Boosty — товарный знак Boosty и не покрыт MIT.";
 
-            private const string DocEn = @"EU4 WASD CAMERA 2.1.1 · USER GUIDE
+            private const string DocEn = @"EU4 WASD CAMERA 2.1.2 · USER GUIDE
 
 PURPOSE
 A tiny external camera helper for Europa Universalis IV (Windows). W/A/S/D move the camera while the EU4 window is active. It is not a mod and does not change game files, settings or saves.
@@ -620,7 +620,7 @@ Shift+W/A/S/D also maps. Ctrl, Alt and Win shortcuts pass through unchanged.
 
 START AND TRAY
 Launching EU4_WASD_Camera.exe opens this window and starts EU4 right away (an already running game is not duplicated).
-Tray icon: left-click opens this window; right-click opens its menu. Pause (F8) disables mapping; Exit closes the helper completely. The window Close button only hides it to the tray.
+Tray icon: left-click restores this window; right-click opens its menu. Pause (F8) disables mapping. The window Close button and Exit both stop the helper completely: synthetic arrows are released, the tray icon and hook are removed, and the process terminates. EU4 and other processes are not touched.
 
 HOW IT WORKS
 A session-wide low-level keyboard hook (WH_KEYBOARD_LL) receives key events. Only when the foreground process is eu4 and Ctrl/Alt/Win are not held does it suppress W/A/S/D and send the matching arrow through keybd_event. A key release always releases the synthetic arrow. Other apps and paused mapping are untouched.
@@ -777,14 +777,12 @@ MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is gr
             {
                 if (!exiting && e.CloseReason == CloseReason.UserClosing)
                 {
-                    e.Cancel = true;
-                    Hide();
-                    if (tray != null)
-                        tray.ShowBalloonTip(2500, WindowTitle,
-                            T("Помощник работает в трее. Щёлкните значок, чтобы открыть окно.",
-                              "The helper is still running in the tray. Click its icon to reopen this window."),
-                            ToolTipIcon.Info);
-                    return;
+                    // The window X closes only this helper: release held
+                    // synthetic arrows and let Application.Run return. Its
+                    // finally block removes the tray icon and keyboard hook.
+                    exiting = true;
+                    SetEnabled(false);
+                    if (tray != null) tray.Visible = false;
                 }
                 base.OnFormClosing(e);
             }

@@ -10,7 +10,7 @@
 
 [Скачать последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
 
-![Окно EU4 WASD Camera 2.1.0+ на русском](docs/screenshot-ru.png)
+![Окно EU4 WASD Camera 2.1.2 на русском](docs/screenshot-ru.png)
 
 ## Что умеет
 
@@ -25,13 +25,16 @@
 - В окне: статус, горячие клавиши, справка, описание принципа работы, права
   Windows, MIT-лицензия. **Два флага 🇷🇺 / 🇬🇧 внизу слева** переключают весь
   интерфейс и документацию между русским и английским без перезапуска.
-- Трей: левый клик — открыть окно, правый — меню (статус, пауза, открыть,
-  выход). Крестик окна лишь сворачивает его в трей; «Выход» закрывает помощник.
+- Трей: левый клик — вернуть окно, правый — меню (статус, пауза, открыть,
+  выход). **Крестик окна полностью закрывает помощник:** стрелки освобождаются,
+  значок трея и хук снимаются, процесс EU4_WASD_Camera.exe завершается. Кнопка
+  «Выход» делает то же. EU4 и другие процессы не затрагиваются.
 - **Оранжевый значок Boosty внизу справа** — кликабельная картинка: открывает
   [boosty.to/gridka](https://boosty.to/gridka) в браузере по умолчанию.
   Подсказка при наведении: «Поддержать автора на Boosty». Поддержка добровольная;
   сам помощник сетевых запросов не делает.
-- Повторный запуск exe возвращает уже открытое окно и не создаёт второй хук.
+- Пока окно свёрнуто, помощник продолжает работать; повторный запуск exe или
+  левый клик по значку трея возвращает окно и не создаёт второй хук.
 
 ## Запуск без установки
 
@@ -40,7 +43,7 @@
 запустить файл. Права администратора для обычной папки не требуются.
 
 1. Открой [последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
-   и скачай `WASD_Camera_for_EU4-2.1.1.zip` (рядом лежит `.sha256`).
+   и скачай `WASD_Camera_for_EU4-2.1.2.zip` (рядом лежит `.sha256`).
 2. Распакуй ZIP **обычным Проводником Windows** в обычную папку, например
    `Desktop\EU4 WASD Camera` или `Documents\EU4 WASD Camera`.
 3. Запусти `EU4_WASD_Camera.exe`. Откроется окно приложения, затем EU4.
@@ -113,12 +116,13 @@ python tools\build_wasd_icon.py
 python tools\package_wasd_release.py
 ```
 
-Версия **2.1.1**: exe **56 320 байт** — функциональность 2.1.0 (встроенный PNG
-Boosty 3 403 байта, окно и два языка) плюс исправление возврата скрытого
-Elevated-окна. Иконка приложения 7 721 байт использует PNG-кадры
-16/24/32/48 px; мастер 1024×1024 остался превью разработчиков. ZIP 2.1.1 —
-**72 778 байт** — включает exe, исходник, сборку, документацию, лицензию и
-`BOOSTY_NOTICE.txt`.
+Версия **2.1.2**: exe **56 320 байт**. Крестик окна теперь полностью завершает
+только процесс помощника: освобождает синтетические стрелки, удаляет значок
+трея и снимает клавиатурный хук; EU4 и другие процессы не затрагиваются. Внутри
+тот же встроенный PNG Boosty 3 403 байта и окно RU/EN. Иконка приложения
+7 721 байт использует PNG-кадры 16/24/32/48 px; мастер 1024×1024 остался превью
+разработчиков. ZIP 2.1.2 — **73 957 байт** — включает exe, исходник, сборку,
+документацию, лицензию и `BOOSTY_NOTICE.txt`.
 
 ## Документация и лицензия
 
@@ -146,11 +150,15 @@ the camera of Europa Universalis IV while its window is active. Launching
 In the window, the two flags at the bottom left switch Russian/English instantly.
 Tray: left-click opens the window, right-click gives pause/open/exit. F8 pauses
 and resumes mapping in EU4; other applications are untouched.
+**The window Close (X) button now stops the helper completely:** synthetic arrows
+are released, the tray icon and keyboard hook are removed, and only the helper's
+own process exits. EU4 and other processes are untouched. The Exit button does
+the same; Minimize keeps the helper running and can be restored from the tray.
 The orange Boosty icon at the bottom right is clickable and opens
 https://boosty.to/gridka in the default browser; support is voluntary.
 
 No installation is needed: there is no installer, service, driver or registry entry.
-Download `WASD_Camera_for_EU4-2.1.1.zip` from
+Download `WASD_Camera_for_EU4-2.1.2.zip` from
 [Releases](https://github.com/Pictim/eu4-wasd-camera/releases/latest), extract it
 with Windows Explorer into an ordinary folder and run `EU4_WASD_Camera.exe`.
 If launched from a Low-integrity-labelled folder, Windows shows a UAC prompt and

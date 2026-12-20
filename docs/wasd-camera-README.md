@@ -1,4 +1,4 @@
-# EU4 WASD Camera 2.1.1
+# EU4 WASD Camera 2.1.2
 
 Компактный внешний помощник камеры для **Europa Universalis IV** на Windows.
 **MIT License · открытый исходный код · без защиты, DRM и телеметрии.**
@@ -43,11 +43,13 @@
   «Открыть окно», «Выход».
 - Кнопка **«Пауза (F8)»** в окне работает и без EU4; повторное нажатие —
   «Продолжить (F8)».
-- **Крестик окна** скрывает его в трей; помощник продолжает работать. Полностью
-  закрывает программу кнопка **«Выход»** или пункт трея «Выход».
-- Повторный запуск exe возвращает уже работающее окно и не создаёт второй хук.
-  Это работает и для **скрытого elevated-окна**: Low-запуск сначала проходит UAC,
-  затем High-экземпляр проверяет `IsWindowVisible` и показывает существующее окно.
+- **Крестик окна полностью закрывает помощника:** удерживаемые синтетические
+  стрелки освобождаются, значок трея скрывается и освобождается, хук снимается,
+  процесс завершается. Кнопка **«Выход»** и пункт трея «Выход» делают то же.
+  EU4 и другие процессы не закрываются и не затрагиваются.
+- Кнопка «Свернуть» лишь убирает окно с глаз, пока помощник работает; вернуть его
+  можно левым кликом по значку в трее или повторным запуском exe. Повторный запуск
+  не создаёт второй хук. Если exe лежит в Low-папке, запуск сначала проходит UAC.
 
 ### Запуск EU4
 
@@ -178,12 +180,14 @@ Other applications and paused mapping are untouched.
   explicit click; support is voluntary.
 - **Left-click the tray icon** opens or restores the window.
 - **Right-click the tray icon** gives status, Pause/Resume (F8), Open window, Exit.
-- The window **Pause (F8)** button also works outside EU4. The window **Close**
-  button only hides it to the tray; use **Exit** to stop the helper completely.
-- Launching the exe again restores the existing window, including a hidden
-  elevated one: the Low launcher asks for UAC first, then the High instance checks
-  `IsWindowVisible` and shows the existing window. No second hook is created.
-- Launching the exe again restores the existing window; it does not add a hook.
+- The window **Pause (F8)** button also works outside EU4.
+- **The window Close (X) button stops the helper completely:** held synthetic arrows
+  are released, the tray icon is hidden and disposed, the hook is removed and the
+  process exits. The **Exit** button and tray item do the same. EU4 and other
+  processes are not closed or otherwise touched.
+- The Minimize button only hides the window while the helper keeps running; restore
+  it by left-clicking the tray icon or launching the exe again. A second launch does
+  not add another hook. From a Low-labelled folder it asks for UAC first.
 
 ### Starting EU4
 
