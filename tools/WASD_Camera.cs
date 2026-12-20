@@ -17,8 +17,8 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("EU4 WASD Camera")]
 [assembly: System.Reflection.AssemblyDescription("Optional WASD to arrow-key camera helper for Europa Universalis IV")]
 [assembly: System.Reflection.AssemblyProduct("EU4 WASD Camera")]
-[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("2.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.0.0")]
 
 namespace Eu4WasdCamera
 {
@@ -36,7 +36,8 @@ namespace Eu4WasdCamera
         private const int VK_RIGHT = 0x27;
         private const int VK_DOWN = 0x28;
         private const string WindowTitle = "EU4 WASD Camera";
-        private const string Version = "2.0.0";
+        private const string Version = "2.1.0";
+        private const string BoostyUrl = "https://boosty.to/gridka";
         private static readonly Color Navy = Color.FromArgb(14, 27, 44);
         private static readonly Color Gold = Color.FromArgb(232, 215, 165);
 
@@ -272,6 +273,33 @@ namespace Eu4WasdCamera
         {
             try { return Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application; }
             catch { return SystemIcons.Application; }
+        }
+
+        private static Bitmap BoostyLogo()
+        {
+            try
+            {
+                using (Stream stream = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("Eu4WasdCamera.boosty.png"))
+                {
+                    if (stream == null) return null;
+                    using (Image image = Image.FromStream(stream)) return new Bitmap(image);
+                }
+            }
+            catch { return null; }
+        }
+
+        private static void OpenBoosty()
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(BoostyUrl) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    T("Не удалось открыть браузер: ", "Could not open the browser: ") + ex.Message,
+                    WindowTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private static void RefreshText()
@@ -543,7 +571,7 @@ namespace Eu4WasdCamera
 
         private sealed class MainWindow : Form
         {
-            private const string DocRu = @"EU4 WASD CAMERA 2.0.0 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
+            private const string DocRu = @"EU4 WASD CAMERA 2.1.0 · ПОЛЬЗОВАТЕЛЬСКАЯ СПРАВКА
 
 НАЗНАЧЕНИЕ
 Небольшой внешний помощник камеры для Europa Universalis IV (Windows). W/A/S/D двигают камеру, пока активно окно EU4. Это не мод: файлы, настройки и сохранения игры не изменяются.
@@ -565,10 +593,13 @@ Shift+W/A/S/D тоже маппятся. Сочетания с Ctrl, Alt или 
 ПРАВА WINDOWS
 Low-процесс не может отправлять ввод в Medium-EU4 (UIPI). Если exe запущен из папки с Low-меткой, Windows покажет UAC; подтвердите его. В обычной папке (Desktop, Documents) запрос не появляется.
 
-ЛИЦЕНЗИЯ · ОТКРЫТЫЙ ИСХОДНЫЙ КОД
-MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Разрешено использовать, копировать, изменять и распространять программу при сохранении copyright и текста лицензии. Полный текст — LICENSE.txt. Защита, активация, DRM и закрытые компоненты отсутствуют. Полный исходник — WASD_Camera.cs.";
+ПОДДЕРЖАТЬ АВТОРА
+Оранжевый значок Boosty внизу справа открывает https://boosty.to/gridka в браузере по умолчанию. Это единственное внешнее действие, только по явному клику; сам помощник сеть не использует. Поддержка добровольная и не влияет на функции и лицензию.
 
-            private const string DocEn = @"EU4 WASD CAMERA 2.0.0 · USER GUIDE
+ЛИЦЕНЗИЯ · ОТКРЫТЫЙ ИСХОДНЫЙ КОД
+MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Разрешено использовать, копировать, изменять и распространять программу при сохранении copyright и текста лицензии. Полный текст — LICENSE.txt. Защита, активация, DRM и закрытые компоненты отсутствуют. Полный исходник — WASD_Camera.cs. Логотип Boosty — товарный знак Boosty и не покрыт MIT.";
+
+            private const string DocEn = @"EU4 WASD CAMERA 2.1.0 · USER GUIDE
 
 PURPOSE
 A tiny external camera helper for Europa Universalis IV (Windows). W/A/S/D move the camera while the EU4 window is active. It is not a mod and does not change game files, settings or saves.
@@ -590,8 +621,11 @@ All state is held in memory: no network, telemetry, logs, registry changes, star
 WINDOWS PRIVILEGE
 A Low-integrity process cannot inject input into Medium-integrity EU4 (UIPI). If launched from a Low-labelled folder, Windows shows a UAC prompt; approve it. An ordinary folder such as Desktop or Documents needs no prompt.
 
+SUPPORT THE AUTHOR
+The orange Boosty icon at the bottom right opens https://boosty.to/gridka in your default browser. This external action happens only on an explicit click; the helper itself makes no network requests. Support is voluntary and does not affect features or licence terms.
+
 LICENSE · OPEN SOURCE
-MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is granted to use, copy, modify and redistribute the software provided the copyright and licence notice are kept. Full text: LICENSE.txt. No protection, activation, DRM or closed parts. Complete source: WASD_Camera.cs.";
+MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is granted to use, copy, modify and redistribute the software provided the copyright and licence notice are kept. Full text: LICENSE.txt. No protection, activation, DRM or closed parts. Complete source: WASD_Camera.cs. The Boosty logo is a Boosty trademark and is not covered by MIT.";
 
             private readonly Label _tagline;
             private readonly Label _status;
@@ -601,6 +635,8 @@ MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is gr
             private readonly Button _launch;
             private readonly Button _exit;
             private readonly LanguageSwitch _flags;
+            private readonly PictureBox _boosty;
+            private readonly ToolTip _tips;
 
             public MainWindow()
             {
@@ -672,6 +708,18 @@ MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is gr
                 _footer.Location = new Point(118, 636);
                 _footer.ForeColor = Color.FromArgb(146, 166, 188);
                 Controls.Add(_footer);
+                _boosty = new PictureBox();
+                _boosty.Location = new Point(544, 630);
+                _boosty.Size = new Size(32, 32);
+                _boosty.Image = BoostyLogo();
+                _boosty.SizeMode = PictureBoxSizeMode.Zoom;
+                _boosty.BackColor = Navy;
+                _boosty.Cursor = Cursors.Hand;
+                _boosty.TabStop = false;
+                _boosty.Click += delegate { OpenBoosty(); };
+                _tips = new ToolTip();
+                _tips.SetToolTip(_boosty, T("Поддержать автора на Boosty: boosty.to/gridka", "Support the author on Boosty: boosty.to/gridka"));
+                Controls.Add(_boosty);
                 ApplyLanguage();
             }
 
@@ -703,6 +751,8 @@ MIT License · Copyright (c) 2026 EU4 WASD Camera contributors. Permission is gr
                 _exit.Text = T("Выход", "Exit");
                 _footer.Text = T("MIT · открытый исходный код · v" + Version, "MIT · open source · v" + Version);
                 _flags.English = english;
+                _tips.SetToolTip(_boosty, T("Поддержать автора на Boosty: boosty.to/gridka", "Support the author on Boosty: boosty.to/gridka"));
+                _boosty.AccessibleName = T("Boosty — поддержать автора", "Boosty — support the author");
                 UpdateStatus();
             }
 

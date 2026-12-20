@@ -1,4 +1,4 @@
-# EU4 WASD Camera 2.0.0
+# EU4 WASD Camera 2.1.0
 
 Компактный внешний помощник камеры для **Europa Universalis IV** на Windows.
 **MIT License · открытый исходный код · без защиты, DRM и телеметрии.**
@@ -34,6 +34,10 @@
   «Назначение», «Как работает», «Права Windows», «Лицензия».
 - **Внизу слева два флага-переключателя 🇷🇺 / 🇬🇧**: русский и английский
   переключаются сразу, без перезапуска. Язык интерфейса, документов и трея общий.
+- **Внизу справа оранжевый значок Boosty**: клик открывает страницу автора
+  https://boosty.to/gridka в браузере по умолчанию. При наведении появляется
+  подсказка «Поддержать автора на Boosty». Это единственное внешнее действие и
+  только по явному клику; поддержка добровольная.
 - **Левый клик по значку в трее** открывает/возвращает окно.
 - **Правая кнопка по значку в трее**: статус, «Пауза (F8)» / «Продолжить (F8)»,
   «Открыть окно», «Выход».
@@ -71,9 +75,11 @@
 исходной клавиши отправляется arrow-up. При паузе или выходе все удерживаемые
 синтетические стрелки освобождаются, в том числе в `finally`.
 
-Всё состояние — в оперативной памяти. Программа не использует сеть,
+Всё состояние — в оперативной памяти. Сама программа не использует сеть,
 телеметрию, логи, реестр, автозагрузку, службы, драйверы, установщик, updater,
 скрытые файлы; не читает содержимое окон, ввод текста, буфер обмена или пароли.
+Клик по значку Boosty лишь передаёт HTTPS-ссылку системному браузеру; сетевых
+запросов или телеметрии внутри помощника нет.
 Исходник `WASD_Camera.cs` полный, без обфускации; в архиве также сборочный
 скрипт. Никакой активации, лицензионной проверки, DRM или закрытых компонентов
 нет.
@@ -94,9 +100,11 @@ Windows не разрешает процессу с уровнем целост�
 |---|---|
 | `EU4_WASD_Camera.exe` | Единственный исполняемый файл: окно, трей, хук, автозапуск EU4 |
 | `wasd_camera.ico` | Компактная иконка 16/24/32/48 px для пересборки |
+| `boosty.png` | Официальный значок Boosty 64×64; встроен в exe ресурсом для кнопки-ссылки |
 | `WASD_Camera.cs` | Полный открытый исходник C# (.NET Framework 4 WinForms) |
 | `build_wasd_camera.cmd` | Сборка встроенным `csc.exe` .NET Framework 4 |
 | `LICENSE.txt` | Полный текст MIT License |
+| `BOOSTY_NOTICE.txt` | Происхождение логотипа Boosty и товарный знак (Boosty не под MIT) |
 | `README.md` | Эта двуязычная инструкция |
 | `TECHNICAL_ru.md` | Техническое описание архитектуры, сборки и проверок |
 | `Start_EU4_with_WASD.cmd` | Тонкая обёртка совместимости для старых ярлыков |
@@ -114,7 +122,8 @@ build_wasd_camera.cmd
 ```
 
 Скрипт компилирует `WASD_Camera.cs` в `EU4_WASD_Camera.exe` с `/optimize+`,
-`/target:winexe`, `/codepage:65001` и встроенной иконкой. Пересборка иконки
+`/target:winexe`, `/codepage:65001`, встроенной иконкой и PNG-ресурсом Boosty
+`/resource:boosty.png,Eu4WasdCamera.boosty.png`. Пересборка иконки
 через `tools/build_wasd_icon.py` (репозиторий) требует Python 3 + Pillow и
 Cambria Bold; в пользовательский ZIP генератор не входит.
 
@@ -122,9 +131,10 @@ Cambria Bold; в пользовательский ZIP генератор не в
 Camera contributors. Разрешено использовать, изучать, копировать, изменять,
 объединять, публиковать, распространять и продавать копии при сохранении
 уведомления об авторстве и текста лицензии. ПО предоставляется «как есть», без
-гарантий. Иконка, исходник и документация покрыты той же лицензией, если не
-указано иное; .NET Framework — компонент Microsoft по своим условиям и в архив
-не входит.
+гарантий. Иконка приложения, исходник и документация покрыты той же лицензией,
+если не указано иное. Логотип Boosty — товарный знак Boosty, не покрыт MIT и
+используется только как ссылка на страницу автора (`BOOSTY_NOTICE.txt`).
+.NET Framework — компонент Microsoft по своим условиям и в архив не входит.
 
 ---
 
@@ -160,6 +170,10 @@ Other applications and paused mapping are untouched.
   How it works, Windows privilege, Licence.
 - **Two flag switches at the bottom left 🇷🇺 / 🇬🇧** switch Russian and English
   instantly, without restarting. Window, documents and tray use the same language.
+- **Orange Boosty icon at the bottom right**: a click opens
+  https://boosty.to/gridka in the default browser. Hovering shows
+  “Support the author on Boosty”. This is the only external action, only on an
+  explicit click; support is voluntary.
 - **Left-click the tray icon** opens or restores the window.
 - **Right-click the tray icon** gives status, Pause/Resume (F8), Open window, Exit.
 - The window **Pause (F8)** button also works outside EU4. The window **Close**
@@ -190,11 +204,12 @@ extended arrow through `keybd_event`. Shift does not block mapping. Releasing th
 original key sends arrow-up. Pausing or exiting releases every synthetic arrow
 still held, including in a `finally` block.
 
-All state is held in memory. There is no network, telemetry, logging, registry
+All state is held in memory. The helper itself uses no network, telemetry, logging, registry
 access, autostart, service, driver, installer, updater or hidden file; no window
 text, typed input, clipboard or password is read. `WASD_Camera.cs` is complete,
 unobfuscated source and the build script is included. There is no activation,
-licence check, DRM or closed component.
+licence check, DRM or closed component. The Boosty icon only hands an HTTPS link
+to the system browser on click; the helper sends no requests.
 
 ### Windows privilege (UIPI) and UAC
 
@@ -211,7 +226,9 @@ only the standard UIPI workaround, not software protection.
 MIT License, Copyright (c) 2026 EU4 WASD Camera contributors; full text in
 `LICENSE.txt`. You may use, study, copy, modify, merge, publish, distribute and
 sell copies provided the copyright and permission notice are preserved. The
-software is provided “as is”, without warranty. The source, icon and docs are
-covered by the same licence unless stated otherwise; .NET Framework is a Microsoft
-component under its own terms and is not bundled. Rebuild with
+software is provided “as is”, without warranty. The source, application icon and
+docs are covered by the same licence unless stated otherwise. The Boosty logo is
+a Boosty trademark, not covered by MIT, and is used only to link to the author's
+page (`BOOSTY_NOTICE.txt`). .NET Framework is a Microsoft component under its own
+terms and is not bundled. Rebuild with
 `build_wasd_camera.cmd` (built-in .NET Framework 4 C# compiler, x64).

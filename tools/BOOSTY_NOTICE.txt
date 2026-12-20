@@ -1,0 +1,13 @@
+Boosty logo — third-party trademark notice
+
+File: boosty.png
+Source: https://boosty.to/favicon.png?v=15 (retrieved 2026-12-20)
+Original: PNG RGBA, 64x64 px, 3403 bytes
+SHA-256: 05f2a6f784d644f17995a10cb4a3c550795665ab72a40c061efad9d22adadfec
+
+The Boosty name and logo are trademarks of Boosty and/or its respective owner.
+They are NOT covered by the MIT License of EU4 WASD Camera.
+
+The unmodified logo is embedded in EU4_WASD_Camera.exe only as a clickable image
+that opens the author's voluntary support page: https://boosty.to/gridka
+Its use does not imply sponsorship, endorsement or official affiliation.

@@ -2,6 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Pictim/eu4-wasd-camera)](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+[![Boosty — поддержать автора](tools/boosty.png)](https://boosty.to/gridka)
 
 **Компактный открытый помощник камеры для Europa Universalis IV на Windows.**
 Один exe, окно с описанием и справкой RU/EN, трей, автоматический запуск EU4.
@@ -9,7 +10,7 @@
 
 [Скачать последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
 
-![Окно EU4 WASD Camera 2.0.0 на русском](docs/screenshot-ru.png)
+![Окно EU4 WASD Camera 2.1.0 на русском](docs/screenshot-ru.png)
 
 ## Что умеет
 
@@ -26,6 +27,10 @@
   интерфейс и документацию между русским и английским без перезапуска.
 - Трей: левый клик — открыть окно, правый — меню (статус, пауза, открыть,
   выход). Крестик окна лишь сворачивает его в трей; «Выход» закрывает помощник.
+- **Оранжевый значок Boosty внизу справа** — кликабельная картинка: открывает
+  [boosty.to/gridka](https://boosty.to/gridka) в браузере по умолчанию.
+  Подсказка при наведении: «Поддержать автора на Boosty». Поддержка добровольная;
+  сам помощник сетевых запросов не делает.
 - Повторный запуск exe возвращает уже открытое окно и не создаёт второй хук.
 
 ## Запуск без установки
@@ -35,7 +40,7 @@
 запустить файл. Права администратора для обычной папки не требуются.
 
 1. Открой [последний релиз](https://github.com/Pictim/eu4-wasd-camera/releases/latest)
-   и скачай `WASD_Camera_for_EU4-2.0.0.zip` (рядом лежит `.sha256`).
+   и скачай `WASD_Camera_for_EU4-2.1.0.zip` (рядом лежит `.sha256`).
 2. Распакуй ZIP **обычным Проводником Windows** в обычную папку, например
    `Desktop\EU4 WASD Camera` или `Documents\EU4 WASD Camera`.
 3. Запусти `EU4_WASD_Camera.exe`. Откроется окно приложения, затем EU4.
@@ -74,10 +79,12 @@ tools/build_wasd_camera.cmd         сборка встроенным csc.exe
 tools/build_wasd_icon.py            генератор компактной иконки (Pillow)
 tools/package_wasd_release.py       упаковка ZIP + SHA-256
 tools/wasd_camera.ico               иконка 16/24/32/48 px (7 721 байт)
+tools/boosty.png                    официальный Boosty 64×64, встроен в exe PNG-ресурсом
 tools/LICENSE.txt                   MIT для исходников/сборки
+tools/BOOSTY_NOTICE.txt             Boosty — товарный знак, логотип не под MIT
 docs/wasd-camera-README.md          полная двуязычная инструкция (в ZIP = README.md)
 docs/wasd-camera.md                 техническая документация (в ZIP = TECHNICAL_ru.md)
-docs/screenshot-ru.png, -en.png     скриншоты окна
+docs/screenshot-ru.png, -en.png     скриншоты окна 2.1.0 с кнопкой Boosty
 LICENSE.txt                         MIT для репозитория, иконки и документации
 ```
 
@@ -91,24 +98,27 @@ tools\build_wasd_camera.cmd
 ```
 
 Скрипт компилирует `tools\EU4_WASD_Camera.exe` с `/optimize+`, `/target:winexe`,
-`/codepage:65001` (UTF-8 исходник с русскими строками) и `/win32icon`.
+`/codepage:65001` (UTF-8 исходник с русскими строками), `/win32icon` и
+`/resource:boosty.png,Eu4WasdCamera.boosty.png`.
 Пересборка иконки (нужны Python 3 + Pillow и Cambria Bold из Windows):
 
 ```powershell
 python tools\build_wasd_icon.py
 ```
 
-Упаковка пользовательского релиза (создаёт `dist\WASD_Camera_for_EU4-2.0.0\`,
+Упаковка пользовательского релиза (создаёт `dist\WASD_Camera_for_EU4-2.1.0\`,
 `.zip`, `SHA256SUMS.txt` и `.zip.sha256`):
 
 ```powershell
 python tools\package_wasd_release.py
 ```
 
-Версия 2.0.0: exe 48 640 байт (на 24,6 % меньше 1.0.1), иконка 7 721 байт
-(на 84,9 % меньше), ZIP 59 831 байт (на 53,6 % меньше) — при добавлении
-полноценного GUI и двух языков. Иконка использует только PNG-кадры
-16/24/32/48 px; мастер 1024×1024 остался превью для разработчиков.
+Версия 2.1.0: exe **55 808 байт** — 48 640 байт кода/иконки 2.0.0 плюс PNG-ресурс
+Boosty 3 403 байта и обработчик клика. Иконка приложения 7 721 байт использует
+PNG-кадры 16/24/32/48 px; мастер 1024×1024 остался превью для разработчиков.
+Официальный значок Boosty (`boosty.png`, 64×64 RGBA) встроен ресурсом и
+показывается 32×32 внизу справа. ZIP 2.1.0 — **71 537 байт** — включает exe,
+исходник, сборку, документацию, лицензию и `BOOSTY_NOTICE.txt`.
 
 ## Документация и лицензия
 
@@ -122,7 +132,9 @@ MIT разрешает использовать, изучать, копиров�
 «как есть», без гарантий. Оно не является официальным продуктом Paradox
 Interactive или Valve; Europa Universalis IV — товарный знак соответствующего
 правообладателя. .NET Framework — компонент Microsoft по своим условиям и в
-архив не входит.
+архив не входит. **Логотип Boosty — товарный знак Boosty, не покрыт MIT** и
+используется только как ссылка на страницу автора; подробности в
+[`BOOSTY_NOTICE.txt`](tools/BOOSTY_NOTICE.txt).
 
 ---
 
@@ -134,9 +146,11 @@ the camera of Europa Universalis IV while its window is active. Launching
 In the window, the two flags at the bottom left switch Russian/English instantly.
 Tray: left-click opens the window, right-click gives pause/open/exit. F8 pauses
 and resumes mapping in EU4; other applications are untouched.
+The orange Boosty icon at the bottom right is clickable and opens
+https://boosty.to/gridka in the default browser; support is voluntary.
 
 No installation is needed: there is no installer, service, driver or registry entry.
-Download `WASD_Camera_for_EU4-2.0.0.zip` from
+Download `WASD_Camera_for_EU4-2.1.0.zip` from
 [Releases](https://github.com/Pictim/eu4-wasd-camera/releases/latest), extract it
 with Windows Explorer into an ordinary folder and run `EU4_WASD_Camera.exe`.
 If launched from a Low-integrity-labelled folder, Windows shows a UAC prompt and
@@ -145,3 +159,5 @@ logs, registry writes, auto-start, installer, DRM or obfuscation. Full source is
 in [`tools/WASD_Camera.cs`](tools/WASD_Camera.cs); build with
 `tools\build_wasd_camera.cmd`. Licensed under **MIT**; see [`LICENSE.txt`](LICENSE.txt).
 Detailed guide: [`docs/wasd-camera-README.md`](docs/wasd-camera-README.md).
+The Boosty logo is a third-party trademark excluded from MIT; see
+[`tools/BOOSTY_NOTICE.txt`](tools/BOOSTY_NOTICE.txt).

@@ -8,17 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 DIST = ROOT / "dist"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 NAME = f"WASD_Camera_for_EU4-{VERSION}"
 PAYLOAD = {
     "EU4_WASD_Camera.exe": TOOLS / "EU4_WASD_Camera.exe",
     "wasd_camera.ico": TOOLS / "wasd_camera.ico",
+    "boosty.png": TOOLS / "boosty.png",
     "WASD_Camera.cs": TOOLS / "WASD_Camera.cs",
     "build_wasd_camera.cmd": TOOLS / "build_wasd_camera.cmd",
     "Start_EU4_with_WASD.cmd": TOOLS / "Start_EU4_with_WASD.cmd",
     "Create_Desktop_Shortcut.cmd": TOOLS / "Create_Desktop_Shortcut.cmd",
     "create_desktop_shortcut.ps1": TOOLS / "create_desktop_shortcut.ps1",
     "LICENSE.txt": TOOLS / "LICENSE.txt",
+    "BOOSTY_NOTICE.txt": TOOLS / "BOOSTY_NOTICE.txt",
     "README.md": ROOT / "docs" / "wasd-camera-README.md",
     "TECHNICAL_ru.md": ROOT / "docs" / "wasd-camera.md",
 }
