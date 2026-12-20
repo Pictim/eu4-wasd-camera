@@ -1,0 +1,15 @@
+# Build outputs (release binaries live in GitHub Releases, not in git history)
+tools/*.exe
+tools/*.log
+tools/*.err.log
+tools/*.pid
+dist/
+__pycache__/
+*.py[cod]
+
+# IDE and local files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
